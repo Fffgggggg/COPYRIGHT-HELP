@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+  <meta name="description" content="Право пера — информационный сайт об авторском праве: как защитить произведение, что делать при плагиате и пиратстве, как законно использовать чужие работы. Помощник по ситуациям и мини-тест по ГК РФ.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Авторское право: от проблемы к решению</title>
+<style>
+  :root{
+    --ink:#1c2733;      /* тёмно-синий чернильный */
+    --ink-2:#2e4156;
+    --paper:#faf6ee;    /* тёплый пергамент */
+    --paper-2:#f1ead9;
+    --gold:#b98a2f;
+    --gold-2:#8f6a1f;
+    --green:#3c6e4f;
+    --red:#a33a2c;
+    --line:#d9cdb2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.65 "PT Sans",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+  h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;line-height:1.25}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+  header.top{position:sticky;top:0;z-index:10;background:var(--ink);color:#f5efdf;border-bottom:3px solid var(--gold)}
+  .top .wrap{display:flex;align-items:center;gap:18px;min-height:58px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+  .brand{font-family:Georgia,serif;font-size:19px;letter-spacing:.3px;white-space:nowrap}
+  .brand b{color:var(--gold)}
+  nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  nav a{color:#e8e0cc;text-decoration:none;font-size:14px;padding:7px 10px;border-radius:6px;transition:background .2s,color .2s}
+  nav a:hover{background:#3a4d63;color:#fff}
+  nav a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+  .hero{background:linear-gradient(160deg,var(--ink) 0%,var(--ink-2) 70%,#3a5069 100%);color:#f5efdf;padding:64px 0 56px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+  .hero h1{font-size:38px;margin:0 0 14px}
+  .hero h1 em{color:var(--gold);font-style:normal}
+  .hero p{font-size:17px;max-width:46ch;margin:0 0 26px;color:#d8d2bd}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .2s}
+  .btn-solid{background:var(--gold);color:#241a06;font-weight:bold}
+  .btn-solid:hover{background:#d3a03e;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+  .btn-ghost{border-color:#6b7d92;color:#f0e9d6}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+  .hero-art{background:transparent}
+  .hero-art svg{width:100%;height:auto;display:block}
+
+  section{padding:56px 0}
+  section.alt{background:var(--paper-2)}
+  .kicker{display:inline-block;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold-2);font-weight:bold;margin-bottom:6px}
+  h2{font-size:30px;margin:0 0 10px}
+  .lead{max-width:60ch;color:#4c5648;margin:0 0 30px}
+
+  .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:#fffdf6;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:0 0 10px 10px;padding:20px 22px;transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(28,39,51,.12)}
+  .card h3{margin:0 0 8px;font-size:19px;display:flex;align-items:center;gap:10px}
+  .card p{margin:0 0 10px;font-size:15px}
+  .tip{font-size:14px;background:var(--paper-2);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0}
+  .tip b{color:var(--gold-2)}
+
+  .steps{counter-reset:st;max-width:720px}
+  .step{display:flex;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line);align-items:flex-start}
+  .step:last-child{border-bottom:none}
+  .step .num{flex:0 0 44px;height:44px;border-radius:50%;background:var(--ink);color:var(--gold);font-family:Georgia,serif;font-size:20px;display:flex;align-items:center;justify-content:center}
+  .step h3{margin:2px 0 4px;font-size:18px}
+  .step p{margin:0;font-size:15px;color:#3c4438}
+
+  .check-panel{background:#fffdf6;border:1px solid var(--line);border-radius:12px;padding:24px;max-width:720px}
+  .progress{height:10px;background:var(--paper-2);border-radius:6px;overflow:hidden;margin-bottom:16px}
+  .progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--green));transition:width .4s}
+  .check{display:flex;gap:12px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid #efe6d0;cursor:pointer;transition:background .2s}
+  .check:hover{background:#fbf7ec}
+  .check:last-child{border-bottom:none}
+  .check input{margin:4px 0 0;width:18px;height:18px;accent-color:var(--green)}
+  .check span{font-size:15px}
+  .check b{color:var(--ink-2)}
+  .progress-note{font-size:14px;color:#4c5648;margin-top:12px}
+
+  .helper{max-width:760px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+  .chip{padding:10px 16px;border:1.5px solid var(--ink-2);background:#fffdf6;border-radius:24px;cursor:pointer;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+  .chip:hover{background:#efe8d5}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+  .panel{background:#fffdf6;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:0 10px 10px 0;padding:22px 26px}
+  .panel h3{margin:0 0 8px;font-size:20px}
+  .panel ol{margin:0;padding-left:22px;font-size:15px}
+  .panel li{margin:8px 0}
+  .panel .law{font-size:13.5px;color:#6a614a;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+
+  .quiz{max-width:760px}
+  .q{background:#fffdf6;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:14px}
+  .q h3{margin:0 0 12px;font-size:17px}
+  .opt{display:block;padding:9px 14px;border:1.5px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer;font-size:15px;transition:border-color .2s,background .2s}
+  .opt:hover{border-color:var(--gold)}
+  .opt input{margin-right:10px;accent-color:var(--ink-2)}
+  .opt.right{border-color:var(--green);background:#eef4ee}
+  .opt.wrong{border-color:var(--red);background:#f8eeec}
+  .expl{display:none;font-size:14px;color:#4c5648;background:var(--paper-2);border-left:3px solid var(--ink-2);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:6px}
+  .expl.show{display:block}
+  .quiz-result{margin-top:18px;padding:16px 20px;border-radius:10px;font-size:16px;display:none}
+  .quiz-result.show{display:block}
+  .quiz-result.good{background:#e7f0e8;border:1px solid var(--green);color:#284a35}
+  .quiz-result.meh{background:#f8efe0;border:1px solid var(--gold);color:#5c4514}
+  .quiz-result.bad{background:#f8eeec;border:1px solid var(--red);color:#5c231b}
+
+  .res{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}
+  .res .card{border-top-color:var(--ink-2)}
+  .res a{color:var(--gold-2);font-weight:bold;text-decoration:none;border-bottom:1px dashed var(--gold-2)}
+  .res a:hover{color:var(--ink);border-bottom-style:solid}
+  .facts{margin-top:30px;max-width:900px}
+  details{background:#fffdf6;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  summary{cursor:pointer;padding:14px 20px;font-weight:bold;font-family:Georgia,serif;font-size:16px;background:#fbf7ec}
+  summary:hover{background:#f4edda}
+  details p{margin:0;padding:14px 20px;font-size:15px;color:#3c4438}
+
+  footer{background:var(--ink);color:#c9c2ab;padding:36px 0;text-align:center;font-size:14px}
+  footer .serif{color:var(--gold);font-size:16px;margin-bottom:8px}
+
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr}
+    .cards,.res{grid-template-columns:1fr}
+    .hero h1{font-size:30px}
+    nav a{padding:6px 8px;font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">© <b>Копирайт</b> — помощник</div>
+    <nav>
+      <a href="#problems">Проблемы</a>
+      <a href="#protect">Как защитить</a>
+      <a href="#helper">Помощник</a>
+      <a href="#quiz">Тест</a>
+      <a href="#law">Законы</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker" style="color:var(--gold)">Правовая грамотность в цифровой эпохе</span>
+      <h1>Авторское право: <em>от проблемы к решению</em></h1>
+      <p>Ваш текст скопировали? Спорите, можно ли использовать чужое фото? Хотите защитить свою работу заранее? Здесь — разбор типовых ситуаций и понятные шаги, что делать.</p>
+      <div class="cta">
+        <a class="btn btn-solid" href="#helper">Разобрать мою ситуацию</a>
+        <a class="btn btn-ghost" href="#problems">Что чаще всего нарушают</a>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 320" xmlns="http://www.w3.org/2000/svg">
+        <!-- весы правосудия -->
+        <rect x="0" y="0" width="420" height="320" rx="18" fill="#26374a"/>
+        <circle cx="70" cy="60" r="90" fill="#31465e"/>
+        <circle cx="380" cy="280" r="110" fill="#2c4056"/>
+        <line x1="210" y1="40" x2="210" y2="250" stroke="#b98a2f" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="210" cy="40" r="10" fill="#b98a2f"/>
+        <line x1="90" y1="80" x2="330" y2="80" stroke="#b98a2f" stroke-width="6" stroke-linecap="round"/>
+        <line x1="90" y1="80" x2="90" y2="130" stroke="#b98a2f" stroke-width="4"/>
+        <line x1="330" y1="80" x2="330" y2="130" stroke="#b98a2f" stroke-width="4"/>
+        <path d="M60 130 h60 l-8 14 h-44 z" fill="#e6d3a3"/>
+        <circle cx="82" cy="158" r="6" fill="#e6d3a3"/><circle cx="98" cy="158" r="6" fill="#e6d3a3"/>
+        <path d="M300 130 h60 l-8 14 h-44 z" fill="#e6d3a3"/>
+        <circle cx="322" cy="158" r="6" fill="#e6d3a3"/><circle cx="338" cy="158" r="6" fill="#e6d3a3"/>
+        <text x="90" y="150" text-anchor="middle" font-family="Georgia" font-size="20" fill="#241a06">&#169;</text>
+        <text x="330" y="150" text-anchor="middle" font-family="Georgia" font-size="20" fill="#241a06">&#164;</text>
+        <path d="M175 250 h70 l-10 22 h-50 z" fill="#b98a2f"/>
+        <rect x="150" y="272" width="120" height="10" rx="4" fill="#8f6a1f"/>
+        <!-- страницы-документы -->
+        <g transform="translate(52,180) rotate(-8)">
+          <rect width="66" height="86" rx="6" fill="#faf6ee"/>
+          <line x1="12" y1="18" x2="54" y2="18" stroke="#b98a2f" stroke-width="3"/>
+          <line x1="12" y1="32" x2="54" y2="32" stroke="#c9c2ab" stroke-width="3"/>
+          <line x1="12" y1="44" x2="54" y2="44" stroke="#c9c2ab" stroke-width="3"/>
+          <line x1="12" y1="56" x2="42" y2="56" stroke="#c9c2ab" stroke-width="3"/>
+        </g>
+        <g transform="translate(310,196) rotate(7)">
+          <rect width="66" height="86" rx="6" fill="#faf6ee"/>
+          <line x1="12" y1="18" x2="54" y2="18" stroke="#b98a2f" stroke-width="3"/>
+          <line x1="12" y1="32" x2="54" y2="32" stroke="#c9c2ab" stroke-width="3"/>
+          <line x1="12" y1="44" x2="54" y2="44" stroke="#c9c2ab" stroke-width="3"/>
+          <line x1="12" y1="56" x2="42" y2="56" stroke="#c9c2ab" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="problems">
+  <div class="wrap">
+    <span class="kicker">Проблемы</span>
+    <h2>С чем чаще всего сталкиваются авторы</h2>
+    <p class="lead">Четыре типовые ситуации. Каждая решаемая — важно лишь знать, куда двигаться.</p>
+    <div class="cards">
+      <div class="card reveal">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 20l4-1 11-11a2.1 2.1 0 0 0-3-3L5 16l-1 4z" stroke="#a33a2c" stroke-width="1.8" stroke-linejoin="round"/><path d="M13 6l5 5" stroke="#a33a2c" stroke-width="1.8"/></svg>Плагиат и копирование</h3>
+        <p>Кто-то публикует ваш текст, реферат, фото или рисунок под своим именем — в соцсетях, на сайте или в учебной работе.</p>
+        <div class="tip"><b>Что делать:</b> сохранить скриншот с адресом и датой, а затем действовать по шагам из раздела «Помощник».</div>
+      </div>
+      <div class="card reveal">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#8f6a1f" stroke-width="1.8"/><path d="M6 18L18 6" stroke="#a33a2c" stroke-width="1.8" stroke-linecap="round"/></svg>Пиратский контент</h3>
+        <p>Фильмы, игры, музыка и книги распространяются без разрешения правообладателя. Пользователям это тоже грозит ответственностью.</p>
+        <div class="tip"><b>Закон:</b> за нарушение без дохода возможен штраф по ст. 7.12 КоАП РФ, при крупном ущербе — уголовная ответственность по ст. 146 УК РФ.</div>
+      </div>
+      <div class="card reveal">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="3" stroke="#3c6e4f" stroke-width="1.8"/><path d="M9 10h6M9 14h4" stroke="#3c6e4f" stroke-width="1.8" stroke-linecap="round"/></svg>ИИ и чужие произведения</h3>
+        <p>Нейросеть обучается на чужих текстах и картинах, а её ответы иногда дословно повторяют защищённые источники. Границы здесь ещё устанавливает наука и суды.</p>
+        <div class="tip"><b>Помнить:</b> результат ИИ без признаков творчества человека сам по себе авторским произведением в России не признаётся.</div>
+      </div>
+      <div class="card reveal">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z" stroke="#2e4156" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#3c6e4f" stroke-width="1.8" stroke-linecap="round"/></svg>«Учебное — не защищено»</h3>
+        <p>Миф: курсовую, стихи или песню, выложенные в сеть, «нельзя защитить, раз не регистрировал». На самом деле охрана возникает с момента создания.</p>
+        <div class="tip"><b>Факт:</b> регистрация в России для большинства произведений не нужна — достаточно самого факта создания (ст. 1259 ГК РФ).</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="protect" class="alt">
+  <div class="wrap">
+    <span class="kicker">Профилактика</span>
+    <h2>Как защитить работу заранее</h2>
+    <p class="lead">Отмечайте выполненные шаги — прогресс сохраняется, пока открыта страница.</p>
+    <div class="check-panel reveal">
+      <div class="progress"><i id="pbar"></i></div>
+      <label class="check"><input type="checkbox" class="ck"><span><b>Храните черновики и версии.</b> Файлы с датами изменения, облако с историей правок — доказательство приоритета.</span></label>
+      <label class="check"><input type="checkbox" class="ck"><span><b>Ставьте знак охраны &#169;.</b> Формат: &#169; Год, Имя Фамилия. Он не обязателен, но предупреждает о правах (ст. 1271 ГК РФ).</span></label>
+      <label class="check"><input type="checkbox" class="ck"><span><b>Заверьте дату у нотариуса или отправьте себе бумажное письмо.</b> Опись вложения с отметкой почты фиксирует содержание и дату.</span></label>
+      <label class="check"><input type="checkbox" class="ck"><span><b>Для программ и баз данных — регистрация в Роспатенте.</b> Она добровольная, но упрощает доказывание в суде.</span></label>
+      <label class="check"><input type="checkbox" class="ck"><span><b>Публикуйте с указанием лицензии.</b> Если разрешаете использование — оформите его явно, например лицензией Creative Commons.</span></label>
+      <p class="progress-note" id="pnote">Выполнено 0 из 5 шагов — начните с черновиков.</p>
+    </div>
+  </div>
+</section>
+
+<section id="helper">
+  <div class="wrap">
+    <span class="kicker">Помощник</span>
+    <h2>Выберите свою ситуацию</h2>
+    <p class="lead">Нажмите на кнопку — получите порядок действий и ссылки на статьи закона.</p>
+    <div class="helper reveal">
+      <div class="chips" role="tablist">
+        <button class="chip" data-k="copy" aria-pressed="false">Мой текст или фото скопировали</button>
+        <button class="chip" data-k="use" aria-pressed="false">Хочу использовать чужое</button>
+        <button class="chip" data-k="claim" aria-pressed="false">Мне предъявили претензию</button>
+        <button class="chip" data-k="future" aria-pressed="false">Хочу защитить своё заранее</button>
+      </div>
+      <div class="panel" id="panel" hidden>
+        <h3 id="p-title"></h3>
+        <ol id="p-list"></ol>
+        <div class="law" id="p-law"></div>
+      </div>
+      <div class="panel" id="panel-default">
+        <h3>С чего начать</h3>
+        <p style="margin:0;font-size:15px;color:#3c4438">Выберите ситуацию выше — помощник покажет конкретные шаги: что зафиксировать, кому писать и какие статьи ГК РФ применимы.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quiz" class="alt">
+  <div class="wrap">
+    <span class="kicker">Проверка знаний</span>
+    <h2>Мини-тест: 5 вопросов</h2>
+    <p class="lead">Отвечайте по очереди — после выбора покажется пояснение. Итог — в конце.</p>
+    <div class="quiz reveal">
+      <div class="q"><h3>1. С какого момента охраняется произведение?</h3>
+        <label class="opt"><input type="radio" name="q1" value="a">С момента официальной регистрации</label>
+        <label class="opt"><input type="radio" name="q1" value="b">С момента создания в объективной форме</label>
+        <label class="opt"><input type="radio" name="q1" value="c">С момента публикации в интернете</label>
+        <div class="expl">Правильный ответ — <b>«С момента создания»</b>. Регистрация не требуется: произведение охраняется сразу, как только выражено в объективной форме (ст. 1259 ГК РФ).</div>
+      </div>
+      <div class="q"><h3>2. Сколько действует исключительное право?</h3>
+        <label class="opt"><input type="radio" name="q2" value="a">Всю жизнь автора и ещё 70 лет после его смерти</label>
+        <label class="opt"><input type="radio" name="q2" value="b">25 лет с даты создания</label>
+        <label class="opt"><input type="radio" name="q2" value="c">Пока автор не отменит защиту</label>
+        <div class="expl">Правильный ответ — <b>«70 лет после смерти»</b>. Исключительное право действует в течение всей жизни автора и не менее 70 лет после его смерти (ст. 1281 ГК РФ).</div>
+      </div>
+      <div class="q"><h3>3. Знак охраны &#169; обязателен?</h3>
+        <label class="opt"><input type="radio" name="q3" value="a">Да, без него нет защиты</label>
+        <label class="opt"><input type="radio" name="q3" value="b">Нет, он лишь информирует о правах</label>
+        <label class="opt"><input type="radio" name="q3" value="c">Обязателен только для фотографий</label>
+        <div class="expl">Правильный ответ — <b>«Не обязателен»</b>. Знак охраны ставится по желанию и только уведомляет о правах (ст. 1271 ГК РФ). Права действуют и без него.</div>
+      </div>
+      <div class="q"><h3>4. Что НЕ охраняется авторским правом?</h3>
+        <label class="opt"><input type="radio" name="q4" value="a">Стихотворение</label>
+        <label class="opt"><input type="radio" name="q4" value="b">Идея, концепция и метод решения задачи</label>
+        <label class="opt"><input type="radio" name="q4" value="c">Рисунок персонажа</label>
+        <div class="expl">Правильный ответ — <b>«Идея»</b>. Охраняется форма выражения, а не содержание: идеи, концепции, принципы и методы не охраняются (п. 5 ст. 1259 ГК РФ).</div>
+      </div>
+      <div class="q"><h3>5. Что вправе требовать правообладатель при нарушении?</h3>
+        <label class="opt"><input type="radio" name="q5" value="a">Только извинение нарушителя</label>
+        <label class="opt"><input type="radio" name="q5" value="b">Удаление результата и компенсацию от 10 000 до 5 000 000 рублей</label>
+        <label class="opt"><input type="radio" name="q5" value="c">Ничего, если нарушение случайное</label>
+        <div class="expl">Правильный ответ — <b>«Удаление и компенсация»</b>. Ст. 1252 ГК РФ даёт право требовать устранения нарушения, а ст. 1301 — компенсацию от 10 000 до 5 000 000 рублей по усмотрению суда.</div>
+      </div>
+      <div class="quiz-result" id="qresult" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section id="law">
+  <div class="wrap">
+    <span class="kicker">Справка</span>
+    <h2>Где искать первоисточники</h2>
+    <p class="lead">Не берите правовые сведения из пересказов — сверяйтесь с текстами закона и официальными ведомствами.</p>
+    <div class="res">
+      <div class="card reveal">
+        <h3>Гражданский кодекс РФ, часть 4</h3>
+        <p>Гл. 69–70: объекты авторских прав, личные и исключительные права, способы защиты и компенсации.</p>
+        <p><a href="http://www.consultant.ru/document/cons_doc_LAW_64629/" target="_blank" rel="noopener">Читать текст главы 70</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Роспатент</h3>
+        <p>Государственная регистрация программ для ЭВМ и баз данных, разъяснения по интеллектуальной собственности.</p>
+        <p><a href="https://rospatent.gov.ru" target="_blank" rel="noopener">Сайт ведомства</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Роскомнадзор</h3>
+        <p>Порядок обращения к операторам связи и хостинг-провайдерам при нарушениях в сети.</p>
+        <p><a href="https://rkn.gov.ru" target="_blank" rel="noopener">Сайт ведомства</a></p>
+      </div>
+      <div class="card reveal">
+        <h3>Тексты законов и судебная практика</h3>
+        <p>Официальное опубликование: ФЗ-149 «Об информации», практика судов по спорам о компенсациях.</p>
+        <p><a href="http://pravo.gov.ru" target="_blank" rel="noopener">Официальный интернет-портал правовой информации</a></p>
+      </div>
+    </div>
+    <div class="facts reveal">
+      <details><summary>Что такое исключительное право и чем оно отличается от авторства</summary>
+        <p>Авторство — личное неимущественное право, оно неотчуждаемо: передать «право называться автором» нельзя. Исключительное право — имущественное: его можно продать, передать по лицензии или унаследовать. Автор сохраняет имя и право на защиту репутации даже после отчуждения произведения.</p>
+      </details>
+      <details><summary>Что разрешает закон без согласия автора</summary>
+        <p>Свободное использование ограничено: цитирование в научных, полемических и учебных целях с указанием автора и источника (ст. 1274 ГК РФ), пародия и карикатура (ст. 1274 п. 4), создание произведений по мотивам — при соблюдении условий. Просто «взяли и использовали в рекламе» под это не попадает.</p>
+      </details>
+      <details><summary>Почему «нашёл в интернете» не значит «можно использовать»</summary>
+        <p>Доступность не равна разрешению. У каждого фото, статьи и трека есть правообладатель, и размещение в сети не лишает его прав. Исключение — материалы в общественном достоянии (после истечения срока охраны) и явно лицензированные источники с открытыми условиями.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="serif">«Право пера»</div>
+    <p>Информационный проект об авторском праве. Материалы носят справочный характер и не заменяют консультацию юриста.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Помощник: ситуации
+  var data = {
+    copy: {
+      title: "Мой текст или фото скопировали",
+      list: [
+        "Зафиксируйте нарушение: скриншот с адресом страницы и датой, желательно заверенный нотариальным протоколом осмотра или заверенный свидетелями.",
+        "Соберите доказательства своего приоритета: черновики, файлы с датами, переписку, публикацию с более ранней датой.",
+        "Напишите нарушителю досудебную претензию: опишите нарушение, потребуйте удалить материал или указать вас автором, установите срок ответа.",
+        "Если ответа нет — обратитесь к владельцу площадки (хостинг, соцсеть): у них есть процедура удаления по уведомлению правообладателя.",
+        "Готовьте иск: можно требовать удаления результата, публикации решения суда о допущенном нарушении и компенсации от 10 000 до 5 000 000 рублей."
+      ],
+      law: "Основание: ст. 1251 (способы защиты), ст. 1252 (ответственность), ст. 1301 ГК РФ (компенсация)."
+    },
+    use: {
+      title: "Хочу использовать чужое произведение",
+      list: [
+        "Определите правообладателя и срок охраны. Если исключительное право истекло (обычно 70 лет после смерти автора), произведение перешло в общественное достояние.",
+        "Ищите условия лицензии: надпись на сайте, Creative Commons, условия подписки. Они отвечают на вопрос, что можно и на каких условиях.",
+        "Помните про цитирование: закон разрешает цитировать в научных, полемических, критических и учебных целях — но обязательно с указанием автора и источника.",
+        "Если свободного основания нет — запросите разрешение письменно: срок, территория, способы использования. Устная договорённость сложно доказывается.",
+        "Сохраняйте переписку и условия: это ваша страховка при будущих спорах."
+      ],
+      law: "Основание: ст. 1274 ГК РФ (свободное использование), ст. 1235 (лицензионный договор), ст. 1282 (общественное достояние)."
+    },
+    claim: {
+      title: "Мне предъявили претензию о нарушении",
+      list: [
+        "Не игнорируйте письмо: молчание не защищает, а в суде будет расценено как отсутствие возражений.",
+        "Проверьте доводы: действительно ли материал охраняется, не истёк ли срок охраны, есть ли у вас законное основание — лицензия, цитирование, договор.",
+        "Если нарушение есть — удалите спорный материал и предложите урегулирование: часто это дешевле и быстрее суда.",
+        "Ответьте письменно: изложите свою позицию и приложите доказательства законности использования.",
+        "При споре о размере требований или о факте нарушения — обратитесь к юристу и сохраните всю переписку."
+      ],
+      law: "Основание: ст. 1252 ГК РФ (способы защиты), ст. 1301 (компенсация). Досудебный порядок по спорам об интеллектуальной собственности обязателен для требований о возмещении убытков (п. 2 ст. 1252)."
+    },
+    future: {
+      title: "Хочу защитить своё заранее",
+      list: [
+        "Храните черновики и версии с датами: облачное хранилище с историей файлов, почтовые отправления себе.",
+        "Ставьте знак охраны: &#169; Год, Имя Фамилия. Он не обязателен, но дисциплинирует пользователей и помогает в споре.",
+        "Заверьте дату нотариально или отправьте себе бумажное письмо с описью вложения — это фиксирует содержание на дату.",
+        "Для программ ЭВМ и баз данных подайте заявление на государственную регистрацию в Роспатент — она добровольная, но доказательна в суде.",
+        "Планируете публикацию? Сразу укажите лицензию: разрешённые способы использования лучше описать заранее, чем спорить потом."
+      ],
+      law: "Основание: ст. 1259 (объекты охраны), ст. 1271 (знак охраны), ст. 1262 (регистрация программ ЭВМ)."
+    }
+  };
+  var chips = document.querySelectorAll('.chip');
+  var panel = document.getElementById('panel');
+  var panelDef = document.getElementById('panel-default');
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      ch.setAttribute('aria-pressed','true');
+      var d = data[ch.dataset.k];
+      document.getElementById('p-title').innerHTML = d.title;
+      var ol = document.getElementById('p-list'); ol.innerHTML = '';
+      d.list.forEach(function(t){ var li = document.createElement('li'); li.textContent = t; ol.appendChild(li); });
+      document.getElementById('p-law').textContent = d.law;
+      panel.hidden = false; panelDef.hidden = true;
+    });
+  });
+
+  // Чек-лист защиты
+  var cks = document.querySelectorAll('.ck');
+  var bar = document.getElementById('pbar'), note = document.getElementById('pnote');
+  function upd(){
+    var n = 0; cks.forEach(function(c){ if(c.checked) n++; });
+    bar.style.width = (n / cks.length * 100) + '%';
+    note.textContent = n === cks.length
+      ? 'Все 5 шагов выполнены — базовая защита оформлена.'
+      : 'Выполнено ' + n + ' из ' + cks.length + ' шагов.';
+  }
+  cks.forEach(function(c){ c.addEventListener('change', upd); });
+
+  // Тест
+  var answers = { q1:'b', q2:'a', q3:'b', q4:'b', q5:'b' };
+  var correctText = {
+    q1:'С момента создания в объективной форме',
+    q2:'Всю жизнь автора и ещё 70 лет после его смерти',
+    q3:'Нет, он лишь информирует о правах',
+    q4:'Идея, концепция и метод решения задачи',
+    q5:'Удаление результата и компенсацию от 10 000 до 5 000 000 рублей'
+  };
+  var answered = 0, score = 0, done = {};
+  document.querySelectorAll('.q').forEach(function(q){
+    var name = q.querySelector('input').name;
+    q.querySelectorAll('input').forEach(function(inp){
+      inp.addEventListener('change', function(){
+        if(done[name]) return;
+        done[name] = true; answered++;
+        q.querySelectorAll('.opt').forEach(function(o){
+          var v = o.querySelector('input').value;
+          if(v === answers[name]) o.classList.add('right');
+          else if(o.querySelector('input').checked) o.classList.add('wrong');
+        });
+        if(inp.value === answers[name]) score++;
+        q.querySelector('.expl').classList.add('show');
+        if(answered === 5){
+          var r = document.getElementById('qresult');
+          var msg;
+          if(score === 5) msg = 'Отлично: 5 из 5! Вы уверенно ориентируетесь в основах авторского права.';
+          else if(score >= 3) msg = 'Хороший результат: ' + score + ' из 5. Перечитайте пояснения к неверным ответам — там самые частые заблуждения.';
+          else msg = 'Результат: ' + score + ' из 5. Начните с разделов «Проблемы» и «Законы» — и попробуйте снова.';
+          r.textContent = msg;
+          r.className = 'quiz-result show ' + (score === 5 ? 'good' : score >= 3 ? 'meh' : 'bad');
+        }
+      });
+    });
+  });
+
+  // Появление блоков при прокрутке
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
